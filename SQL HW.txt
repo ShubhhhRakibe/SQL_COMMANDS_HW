@@ -1,0 +1,132 @@
+
+CODE 
+-- 1. CREATE STUDENT TABLE
+
+CREATE TABLE Student (
+    Student_ID INTEGER PRIMARY KEY,
+    Student_Name VARCHAR(30),
+    Age INTEGER,
+    City VARCHAR(20)
+);
+
+
+-- 2. CREATE SUBJECT TABLE
+
+CREATE TABLE Subject (
+    Subject_ID INTEGER PRIMARY KEY,
+    Subject_Name VARCHAR(30)
+);
+
+
+-- 3. CREATE MARKLIST TABLE WITH FOREIGN KEYS
+
+CREATE TABLE Marklist (
+    Mark_ID INTEGER PRIMARY KEY,
+    Student_ID INTEGER,
+    Subject_ID INTEGER,
+    Marks INTEGER,
+    FOREIGN KEY (Student_ID) REFERENCES Student(Student_ID),
+    FOREIGN KEY (Subject_ID) REFERENCES Subject(Subject_ID)
+);
+
+
+-- 4. ALTER TABLE (ADD NEW COLUMN)
+
+ALTER TABLE Student ADD Email VARCHAR(50);
+
+
+-- 5. RENAME COLUMN
+
+ALTER TABLE Student RENAME COLUMN Email TO Student_Email;
+
+
+-- 6. INSERT RECORDS INTO STUDENT TABLE
+
+INSERT INTO Student VALUES
+(1, 'Rohit', 20, 'Pune', 'ro@gmail.com'),
+(2, 'Shubh', 21, 'Mumbai', 'shubh@gmail.com'),
+(3, 'Shruti', 19, 'Nashik', 'shru@gmail.com');
+
+
+-- 7. INSERT RECORDS INTO SUBJECT TABLE
+
+INSERT INTO Subject VALUES
+(101, 'DBMS'),
+(102, 'Python'),
+(103, 'Java');
+
+
+-- 8. INSERT RECORDS INTO MARKLIST TABLE
+
+INSERT INTO Marklist VALUES
+(1, 1, 101, 85),
+(2, 2, 102, 70),
+(3, 3, 103, 90);
+
+
+-- 9. DISPLAY ALL RECORDS
+
+SELECT * FROM Student;
+
+SELECT * FROM Subject;
+
+SELECT * FROM Marklist;
+
+
+-- 10. ORDER BY IN ASCENDING ORDER
+
+SELECT * FROM Student
+ORDER BY Student_Name ASC;
+
+
+-- 11. WHERE WITH GREATER THAN (>)
+
+SELECT * FROM Marklist
+WHERE Marks > 75;
+
+
+-- 12. WHERE WITH LESS THAN (<)
+
+SELECT * FROM Marklist
+WHERE Marks < 80;
+
+
+-- 13. COUNT() TO COUNT TOTAL STUDENTS
+
+SELECT COUNT(*) AS Total_Students
+FROM Student;
+
+
+-- 14. SUM() TO CALCULATE TOTAL MARKS
+
+SELECT SUM(Marks) AS Total_Marks
+FROM Marklist;
+
+
+-- 15. AVG() TO CALCULATE AVERAGE MARKS
+
+SELECT AVG(Marks) AS Average_Marks
+FROM Marklist;
+
+
+-- 16. INNER JOIN TO DISPLAY MATCHING RECORDS
+
+SELECT Student.Student_Name,
+       Subject.Subject_Name,
+       Marklist.Marks
+FROM Student
+INNER JOIN Marklist
+ON Student.Student_ID = Marklist.Student_ID
+INNER JOIN Subject
+ON Marklist.Subject_ID = Subject.Subject_ID;
+
+
+-- 17. LEFT JOIN TO DISPLAY ALL STUDENTS AND THEIR MARKS
+
+SELECT Student.Student_Name,
+       Marklist.Marks
+FROM Student
+LEFT JOIN Marklist
+ON Student.Student_ID = Marklist.Student_ID;
+
+
